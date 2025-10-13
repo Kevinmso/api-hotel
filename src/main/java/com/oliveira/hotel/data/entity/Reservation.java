@@ -18,10 +18,10 @@ public class Reservation {
     private Long reservationId;
 
     @Column(name = "room_id")
-    private int roomId;
+    private Long roomId;
 
     @Column(name = "guest_id")
-    private int guestId;
+    private Long guestId;
 
     @Column(name = "res_date")
     private LocalDate resDate;
