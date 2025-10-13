@@ -12,7 +12,6 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "reservations")
 @Data
-@ToString
 public class Reservation {
     @Id
     @Column(name = "reservation_id")

@@ -10,7 +10,6 @@ import lombok.ToString;
 @Entity
 @Table(name = "guests")
 @Data
-@ToString
 public class Guest {
     @Id
     @Column(name = "guest_id")
