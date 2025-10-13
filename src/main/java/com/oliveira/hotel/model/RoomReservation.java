@@ -2,7 +2,7 @@ package com.oliveira.hotel.model;
 
 import lombok.Data;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 /* Reúne atributos de Guest, Room e Reservation */
 @Data
@@ -12,7 +12,7 @@ public class RoomReservation {
     private String roomNumber;
     private long reservationId;
     private long guestId;
-    private Date reservationDate;
+    private LocalDate reservationDate;
     private String firstName;
     private String lastName;
 }
