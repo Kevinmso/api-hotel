@@ -5,9 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
-import lombok.ToString;
 
-import java.time.LocalDate;
+import java.sql.Date;
 
 @Entity
 @Table(name = "reservations")
@@ -24,5 +23,5 @@ public class Reservation {
     private Long guestId;
 
     @Column(name = "res_date")
-    private LocalDate resDate;
+    private Date resDate;
 }
