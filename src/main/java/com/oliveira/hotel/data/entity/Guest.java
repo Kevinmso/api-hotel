@@ -14,7 +14,7 @@ import lombok.ToString;
 public class Guest {
     @Id
     @Column(name = "guest_id")
-    private int guestId;
+    private Long guestId;
 
     @Column(name = "first_name")
     private String firstName;

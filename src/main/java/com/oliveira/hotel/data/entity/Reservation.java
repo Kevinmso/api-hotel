@@ -16,7 +16,7 @@ import java.time.LocalDate;
 public class Reservation {
     @Id
     @Column(name = "reservation_id")
-    private int reservationId;
+    private Long reservationId;
 
     @Column(name = "room_id")
     private int roomId;
