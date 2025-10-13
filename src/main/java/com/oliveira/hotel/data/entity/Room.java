@@ -20,7 +20,7 @@ public class Room {
     private String name;
 
     @Column(name = "room_number")
-    private int roomNumber;
+    private String roomNumber;
 
     @Column
     private String bedInfo;
