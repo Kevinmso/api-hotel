@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Occupancy</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/occupancy">Occupancy</a>
+    </nav>
+
+    <h1>Reservations for [[${selectedDay}]]</h1>
+    <form method="get" action="/occupancy">
+        <input type="date" name="day" value="[[${selectedDay}]]"/>
+        <button type="submit">Search</button>
+    </form>
+    <table >
+        <thead>
+            <th>Room</th>
+            <th>Guest</th>
+        </thead>
+        <tbody>
+            <tr th:each="reservation : ${reservations}">
+                <td th:text="${reservation.roomName + ' ' + reservation.roomNumber}">Room Name</td>
+                <td th:text="${reservation.guestName}">Guest Name</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
