@@ -15,4 +15,11 @@ public class RoomReservation {
     private LocalDate reservationDate;
     private String firstName;
     private String lastName;
+
+    public String getGuestName() {
+        String f = (firstName != null && !firstName.isBlank()) ? firstName : "";
+        String l = (lastName != null && !lastName.isBlank()) ? lastName : "";
+        String fullName = (f + " " + l).trim();
+        return fullName.isEmpty() ? "Vacant" : fullName;
+    }
 }
