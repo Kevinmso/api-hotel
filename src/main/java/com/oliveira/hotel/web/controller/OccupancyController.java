@@ -13,10 +13,10 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/occupancy")
-public class RoomReservationController {
+public class OccupancyController {
     private final RoomReservationService roomReservationService;
 
-    public RoomReservationController(RoomReservationService roomReservationService) {
+    public OccupancyController(RoomReservationService roomReservationService) {
         this.roomReservationService = roomReservationService;
     }
 
