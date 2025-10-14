@@ -21,7 +21,7 @@ public class RoomReservationController {
     }
 
     @GetMapping
-    public String getReservations(@RequestParam(name="day", defaultValue = "") String date, Model model){
+    public String getReservations(@RequestParam(name="day", required = false) String date, Model model){
         LocalDate selectedDay = null;
         if(date == null || date.isEmpty()){
             selectedDay = LocalDate.now();
@@ -31,7 +31,7 @@ public class RoomReservationController {
         }
 
         // adiciona atributo com a data no model
-        model.addAttribute("selectedDay", date);
+        model.addAttribute("selectedDay", selectedDay);
 
         List<RoomReservation> reservations = roomReservationService.getRoomReservationForDate(selectedDay);
         model.addAttribute("reservations", reservations);
