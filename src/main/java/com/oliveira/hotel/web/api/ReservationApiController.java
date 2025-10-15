@@ -3,9 +3,12 @@ package com.oliveira.hotel.web.api;
 import com.oliveira.hotel.data.entity.Reservation;
 import com.oliveira.hotel.data.repository.ReservationRepository;
 import com.oliveira.hotel.web.exception.NotFoundException;
+import io.micrometer.common.util.StringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,9 +22,16 @@ public class ReservationApiController {
     }
 
     @GetMapping
-    public List<Reservation> getAllReservations(){
-        return reservationRepository.findAll();
+    public List<Reservation> getAllReservations(@RequestParam(value = "date", required = false) String dateString) {
+        if (StringUtils.isNotBlank(dateString)) {
+            // Converte a String para LocalDate usando o formato padrão (yyyy-MM-dd)
+            LocalDate date = LocalDate.parse(dateString);
+            return this.reservationRepository.findAllByResDate(date);
+        }
+        return this.reservationRepository.findAll();
     }
+
+
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
